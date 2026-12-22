@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Stream Monitor</title>
+<script src="/static/lightweight-charts.standalone.production.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path d=%22M8 1l7 7-7 7-7-7z%22 fill=%22%236aa8ff%22/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">◆</span>
+    <div>
+      <h1>Crypto Stream Monitor</h1>
+      <p>Binance · Coinbase · Kraken → Kafka → Spark Structured Streaming + Quix Streams</p>
+    </div>
+  </div>
+  <div id="conn" class="conn"><span class="dot"></span><span class="label">connecting…</span></div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><span class="k-label">Ingest</span><span class="k-value" id="k-ingest">–</span><span class="k-sub">trades/s into Kafka</span></div>
+  <div class="kpi"><span class="k-label">Spark</span><span class="k-value" id="k-spark">–</span><span class="k-sub" id="k-spark-sub">workers · cores</span></div>
+  <div class="kpi"><span class="k-label">Spark lag</span><span class="k-value" id="k-spark-lag">–</span><span class="k-sub" id="k-spark-rate">msgs behind</span></div>
+  <div class="kpi"><span class="k-label">Alerter</span><span class="k-value" id="k-alerter">–</span><span class="k-sub">Quix replicas in group</span></div>
+  <div class="kpi"><span class="k-label">Alerter lag</span><span class="k-value" id="k-alerter-lag">–</span><span class="k-sub">msgs behind</span></div>
+  <div class="kpi"><span class="k-label">History</span><span class="k-value" id="k-parquet">–</span><span class="k-sub">Parquet files (1-min candles)</span></div>
+</section>
+
+<main>
+  <section class="panel market">
+    <div class="panel-head">
+      <div class="controls">
+        <select id="symbol"></select>
+        <div id="exchanges" class="seg"></div>
+      </div>
+      <div class="quote" id="quote"></div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div class="sub-head">
+      <h2>Cross-exchange spread</h2>
+      <span class="hint" id="spread-now">10-second windows, max − min average price across venues</span>
+    </div>
+    <div id="spread-chart" class="chart small"></div>
+  </section>
+
+  <aside class="panel alerts">
+    <div class="panel-head"><h2>Alerts</h2><span class="hint" id="alert-count">0</span></div>
+    <ul id="alerts"></ul>
+  </aside>
+
+  <section class="panel scaling">
+    <div class="panel-head">
+      <h2>Throughput &amp; scaling</h2>
+      <div class="legend"><span class="sw ingest"></span>ingest/s <span class="sw spark"></span>Spark processed/s</div>
+    </div>
+    <div id="tp-chart" class="chart small"></div>
+    <table>
+      <thead><tr><th>Partition</th><th>Rate</th><th>Offset</th><th>Alerter replica</th><th>Alerter lag</th><th>Spark lag</th></tr></thead>
+      <tbody id="partitions"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
